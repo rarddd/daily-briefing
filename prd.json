@@ -1,0 +1,99 @@
+{
+  "project": "Daily Briefing System",
+  "branchName": "ralph/daily-briefing",
+  "description": "Morning briefing integrating calendar, LifeOS tasks, metrics, and content",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Create project structure",
+      "description": "As a developer, I want structured briefing generation",
+      "acceptanceCriteria": [
+        "Create data/briefings/, data/cache/",
+        "Create src/core/, src/collectors/, src/generators/",
+        "Define BriefingSection, DailyBriefing interfaces",
+        "Create package.json with TypeScript setup",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Build calendar integration",
+      "description": "As Ali, I want my calendar in the briefing",
+      "acceptanceCriteria": [
+        "Create src/collectors/calendar.ts with getTodayEvents()",
+        "Connect to Google Calendar API (ali@omoprotocol.ai)",
+        "Fetch today's events with times and attendees",
+        "Identify investor meetings (match to pipeline)",
+        "Format as briefing section",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Build LifeOS task integration",
+      "description": "As Ali, I want my tasks in the briefing",
+      "acceptanceCriteria": [
+        "Create src/collectors/tasks.ts with getTodayTasks()",
+        "Read from LifeOS task store (if available) or MEMORY.md",
+        "Prioritize by urgency and importance",
+        "Include overdue tasks with warning",
+        "Format as briefing section",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Build metrics summary collector",
+      "description": "As Ali, I want key metrics in the briefing",
+      "acceptanceCriteria": [
+        "Create src/collectors/metrics.ts with getKeyMetrics()",
+        "Pull from: Omo Metrics (TVL), Social Growth (followers), Pipeline (deal count)",
+        "Calculate deltas from yesterday",
+        "Highlight significant changes",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Build briefing generator",
+      "description": "As Ali, I want a formatted daily briefing",
+      "acceptanceCriteria": [
+        "Create src/generators/briefing.ts with generateBriefing()",
+        "Sections: Good Morning, Calendar, Tasks, Metrics, Content Picks, Weather",
+        "Format with emoji and markdown for Telegram",
+        "Keep concise (<1000 chars) with expand options",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Set up morning delivery",
+      "description": "As Ali, I want the briefing at 7am SGT",
+      "acceptanceCriteria": [
+        "Create src/delivery/telegram.ts with deliverBriefing()",
+        "Set up cron job for 7am SGT daily",
+        "Include quick action buttons: [See Calendar] [View Tasks] [Skip Today]",
+        "Log delivery success/failure",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
